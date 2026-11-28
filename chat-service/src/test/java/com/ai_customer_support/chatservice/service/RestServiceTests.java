@@ -38,11 +38,6 @@ import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 @RestClientTest({ RestClientConfig.class,
     CompanyClientConnectionProperties.class, CompanyDocumentClientConnectionProperties.class})
-@ActiveProfiles("test")
-@TestPropertySource(properties = {
-    "spring.cloud.config.enabled=false",
-    "spring.config.import=optional:configserver:"
-})
 public class RestServiceTests {
 
     private RestService restService;

@@ -25,7 +25,8 @@ public class RestService {
     }
 
     public CompanyDto getCompany(String id) {
-        if(id == null || id.isEmpty()) return null;
+        if(isCompanyIdNull(id)) 
+            return null;
 
         try {
             return companyRestClient.get()
@@ -38,6 +39,9 @@ public class RestService {
     }
 
     public CompanyDto increaseAndUpdateKnowledgeVersion(String id) {
+        if (isCompanyIdNull(id))
+            return null;
+
         try {
             return companyRestClient.patch()
                     .uri(generateKnowledgeVersionUrl(id))
@@ -59,5 +63,9 @@ public class RestService {
         return UriComponentsBuilder.fromUriString(companyServiceEndpoints.getCompanyById())
                 .buildAndExpand(companyId)
                 .toUriString();
+    }
+
+    private boolean isCompanyIdNull(String id){
+        return id == null || id.isBlank();
     }
 }

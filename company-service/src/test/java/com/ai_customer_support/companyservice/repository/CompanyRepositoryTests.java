@@ -56,7 +56,7 @@ public class CompanyRepositoryTests {
     @Test
     void shouldReturnCompanyWhenFindCompanyByAuthorizedPersonEmailGivenValidEmail() {
         // Given
-        String authorizedPersonEmail = "auth@test.com";
+        String authorizedPersonEmail = "auth2@test.com";
         Company newCompany = new Company();
         newCompany.setName("Sample Company");
         newCompany.setAuthorizedPersonEmail(authorizedPersonEmail);

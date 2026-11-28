@@ -1,0 +1,26 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+  config:
+    import: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    defer-datasource-initialization: false
+  ai:
+    openai:
+      api-key: test-dummy-key
+services:
+  company:
+    url: http://company-service
+    endpoints:
+      company-by-id: /api/company/{id}
+      knowledge-version-increment: /api/company/{id}/increase-knowledge-version
+      
+eureka:
+  client:
+    enabled: false
