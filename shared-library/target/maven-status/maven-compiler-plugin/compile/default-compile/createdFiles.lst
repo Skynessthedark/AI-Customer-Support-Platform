@@ -1,0 +1,4 @@
+com/ai_customer_support/event/KnowledgeVersionUpdatedEvent.class
+com/ai_customer_support/config/SharedKafkaAutoConfiguration.class
+com/ai_customer_support/event/DocumentUploadedEvent.class
+com/ai_customer_support/constant/KafkaTopics.class
