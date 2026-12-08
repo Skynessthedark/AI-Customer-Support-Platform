@@ -1,4 +1,6 @@
+/Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/event/DocumentEmbeddedEvent.java
+/Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/constant/KafkaGroups.java
 /Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/constant/KafkaTopics.java
 /Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/event/KnowledgeVersionUpdatedEvent.java
 /Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/config/SharedKafkaAutoConfiguration.java
-/Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/event/DocumentUploadedEvent.java
+/Users/gokseninmert/Projects/ai_customer_support_platform/shared-library/src/main/java/com/ai_customer_support/util/StringUtil.java

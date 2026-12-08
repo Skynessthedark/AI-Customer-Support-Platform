@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record KnowledgeVersionUpdatedEvent(
-    UUID eventId,
+    String eventId,
     Instant occurredAt,
     String eventVersion,
     String companyId,
@@ -16,7 +16,7 @@ public record KnowledgeVersionUpdatedEvent(
     public static KnowledgeVersionUpdatedEvent create(String companyId, String documentId,
              int oldVersion, int currentVersion) {
         return new KnowledgeVersionUpdatedEvent(
-            UUID.randomUUID(),
+            UUID.randomUUID().toString(),
             Instant.now(),
             "1.0",
             companyId,

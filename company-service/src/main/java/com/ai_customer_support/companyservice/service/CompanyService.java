@@ -1,5 +1,10 @@
 package com.ai_customer_support.companyservice.service;
 
+import com.ai_customer_support.companyservice.service.event.KnowledgeVersionUpdatedProducer;
+import com.ai_customer_support.event.DocumentEmbeddedEvent;
+import com.ai_customer_support.event.KnowledgeVersionUpdatedEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import com.ai_customer_support.companyservice.dto.CompanyDto;
@@ -10,10 +15,13 @@ import com.ai_customer_support.companyservice.repository.CompanyRepository;
 @Service 
 public class CompanyService {
 
+    private final static Logger LOGGER = LoggerFactory.getLogger(CompanyService.class);
     private final CompanyRepository companyRepository;
+    private final KnowledgeVersionUpdatedProducer knowledgeVersionUpdatedProducer;
 
-    public CompanyService(CompanyRepository companyRepository) {
+    public CompanyService(CompanyRepository companyRepository, KnowledgeVersionUpdatedProducer knowledgeVersionUpdatedProducer) {
         this.companyRepository = companyRepository;
+        this.knowledgeVersionUpdatedProducer = knowledgeVersionUpdatedProducer;
     }
 
     public boolean isCompanyExists(String companyId) {
@@ -32,10 +40,31 @@ public class CompanyService {
         return prepareDtoForCompany(company);
     }
 
+    public void increaseKnowledgeVersionAfterDocumentEmbedding(DocumentEmbeddedEvent event) {
+        Company company = getCompanyModel(event.companyId());
+        int oldVersion = company.getKnowledgeVersion();
+
+        increaseVersionAndSaveCompany(company);
+
+        KnowledgeVersionUpdatedEvent  knowledgeVersionUpdatedEvent = KnowledgeVersionUpdatedEvent
+                .create(event.companyId(), event.documentId(),
+                        oldVersion, company.getKnowledgeVersion());
+        knowledgeVersionUpdatedProducer.publish(knowledgeVersionUpdatedEvent);
+    }
+
     public CompanyDto increaseAndUpdateKnowledgeVersion(String companyId){
         Company company = getCompanyModel(companyId);
+        increaseVersionAndSaveCompany(company);
+        return prepareDtoForCompany(company);
+    }
+
+    private void increaseVersionAndSaveCompany(Company company){
+        int oldVersion = company.getKnowledgeVersion();
         company.increaseKnowledgeVersion();
-        return prepareDtoForCompany(companyRepository.save(company));
+        companyRepository.save(company);
+
+        LOGGER.info("Knowledge version of Company [{}] updated from {} to {}.",
+                company.getId(), oldVersion, company.getKnowledgeVersion());
     }
 
     public CompanyDto getCompany(String companyId){

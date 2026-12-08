@@ -2,15 +2,9 @@ package com.ai_customer_support.companydocumentservice.model;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "company_documents")
@@ -24,6 +18,10 @@ public class CompanyDocument {
 
     @Column(nullable = false)
     private String companyId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CreationStatus creationStatus =  CreationStatus.PENDING;
 
     @CreationTimestamp
     private LocalDateTime createdAt;
@@ -71,4 +69,11 @@ public class CompanyDocument {
         this.id = id;
     }
 
+    public CreationStatus getCreationStatus() {
+        return creationStatus;
+    }
+
+    public void setCreationStatus(CreationStatus creationStatus) {
+        this.creationStatus = creationStatus;
+    }
 }

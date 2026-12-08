@@ -1,5 +1,6 @@
 package com.ai_customer_support.companydocumentservice.service;
 
+import com.ai_customer_support.util.StringUtil;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.ResourceAccessException;
@@ -25,7 +26,7 @@ public class RestService {
     }
 
     public CompanyDto getCompany(String id) {
-        if(isCompanyIdNull(id)) 
+        if(StringUtil.isStringBlank(id))
             return null;
 
         try {
@@ -39,7 +40,7 @@ public class RestService {
     }
 
     public CompanyDto increaseAndUpdateKnowledgeVersion(String id) {
-        if (isCompanyIdNull(id))
+        if (StringUtil.isStringBlank(id))
             return null;
 
         try {
@@ -63,9 +64,5 @@ public class RestService {
         return UriComponentsBuilder.fromUriString(companyServiceEndpoints.getCompanyById())
                 .buildAndExpand(companyId)
                 .toUriString();
-    }
-
-    private boolean isCompanyIdNull(String id){
-        return id == null || id.isBlank();
     }
 }

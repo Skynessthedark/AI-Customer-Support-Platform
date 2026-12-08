@@ -3,6 +3,7 @@ package com.ai_customer_support.companydocumentservice.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.ai_customer_support.companydocumentservice.service.event.DocumentEmbeddedEventProducer;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -38,6 +39,13 @@ public class CompanyDocumentServiceTests {
     @Mock
     private CompanyDocumentRepository documentRepository;
 
+    @Mock
+    private DocumentEmbeddedEventProducer documentEmbeddedEventProducer;
+
+    @Mock
+    private DocumentPersistenceService  documentPersistenceService;
+
+
     @BeforeEach
     void setUp() {
         DocumentLoaderProperties props = new DocumentLoaderProperties();
@@ -46,7 +54,8 @@ public class CompanyDocumentServiceTests {
         props.setMinChunkSizeChars(600);
         props.setChunkMaxNum(100);
         companyDocumentService = new CompanyDocumentService(vectorStore,
-                 props, documentRepository, restService);
+                props, documentRepository, restService,
+                documentEmbeddedEventProducer, documentPersistenceService);
     }
 
     @Test

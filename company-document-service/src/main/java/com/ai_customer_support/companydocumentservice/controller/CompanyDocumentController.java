@@ -34,7 +34,7 @@ public class CompanyDocumentController {
     public ResponseEntity<String> uploadDocument(@RequestPart("document") @ValidFile MultipartFile document,
             @RequestPart("documentInfo") @Valid CompanyDocumentInfo documentInfo) {
         if (documentService.uploadDocument(document, documentInfo)) {
-            return ResponseEntity.ok("Document uploaded successfully.");
+            return ResponseEntity.status(202).body("Document processing started.");
         } else {
             return ResponseEntity.status(500).body("An error occurred while uploading the document.");
         }

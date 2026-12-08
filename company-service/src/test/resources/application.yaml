@@ -11,6 +11,8 @@ spring:
       ddl-auto: create-drop
     show-sql: true
     defer-datasource-initialization: false
+  kafka:
+    bootstrap-servers: localhost:9092
 
 eureka:
   client:
